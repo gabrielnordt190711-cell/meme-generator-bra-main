@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../static/css/style.css">
+  <title>Gerador de memes</title>
+</head>
+
+<body>
+
+<header class="header">
+  <img src="../static/img/logo.svg" alt="logo" width="50" height="50">
+
+  <ul class="main-list">
+    <li class="list__item"><a href="">Página inicial</a></li>
+    <li class="list__item"><a href="">Coleção</a></li>
+    <li class="list__item"><a href="">Feedback</a></li>
+  </ul>
+</header>
+
+<main>
+
+<div class="form-block">
+  <h1>Gere seu meme!</h1>
+
+  <form method="POST" action="{{ url_for('index') }}">
+    <ul class="form-list">
+
+      <li class="form-list_item">
+        <label>Selecione um meme</label>
+        <select name="image-selector">
+          <option value="logo.svg">Selecione um meme</option>
+          <option value="meme_1.jpg">Garota Desastre</option>
+          <option value="meme_2.jpg">Dois botões</option>
+          <option value="parati.jpg">Parati</option>
+          <option value="macquen.jpg">Macquen</option>
+          <option value="Hashimoto.jpg">Hashimoto</option>
+          <option value="gato.jpg">Gato Pnj</option>
+          <option value="Cachorro tunado.jpg">Cachorro tunado</option>
+          <option value="byd.jpg">BYD</option>
+          <option value="auto escola.jpg">Auto Escola</option>
+          <option value="Chevette.jpg">Chevette</option>
+          <option value="Ata_meme.jpg">Ata Meme</option>
+        </select>
+      </li>
+
+      <li class="form-list_item">
+        <label>Texto superior</label>
+        <input class="input_text" type="text" name="textTop">
+      </li>
+
+      <li class="form-list_item">
+        <label>Texto inferior</label>
+        <input class="input_text" type="text" name="textBottom">
+      </li>
+
+      <li class="form-list_item">
+        <label>Cor do texto</label>
+        <select name="color-selector">
+          <option value="white">Branco</option>
+          <option value="black">Preto</option>
+          <option value="red">Vermelho</option>
+          <option value="blue">Azul</option>
+          <option value="yellow">Amarelo</option>
+          <option value="green">Verde</option>
+        </select>
+      </li>
+
+      <li class="form-list_item">
+        <label>Posição do texto superior (%)</label>
+        <input class="input_text" type="text" name="textTop_y" placeholder="Ex: 10">
+      </li>
+
+      <li class="form-list_item">
+        <label>Posição do texto inferior (%)</label>
+        <input class="input_text" type="text" name="textBottom_y" placeholder="Ex: 10">
+      </li>
+
+      <button type="submit">Gerar meme</button>
+
+    </ul>
+  </form>
+</div>
+
+
+<div class="meme-block">
+
+  <p class="text_top"
+     style="color: {{ selected_color }};
+            top: {{ text_top_y }}%;">
+    {{ text_top }}
+  </p>
+
+  <img class="meme"
+       src="{{ url_for('serve_images', path=selected_image) }}"
+       alt="meme">
+
+  <p class="text_bottom"
+     style="color: {{ selected_color }};
+            bottom: {{ text_bottom_y }}%;">
+    {{ text_bottom }}
+  </p>
+
+</div>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,105 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Montserrat', sans-serif;
+    background-color: #272727;
+    color: #fff;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 40px;
+    font-weight: 400;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 2%;
+    border-bottom: 1px solid #fff;
+}
+
+.main-list {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+}
+
+main {
+    display: flex;
+    height: 100vh;
+}
+
+.form-block {
+    padding: 30px;
+    border-right: 1px solid #fff;
+    width: 25%;
+}
+
+.form-list {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    list-style: none;
+}
+
+.form-list_item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+select,
+.input_text {
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    font: inherit;
+}
+
+button {
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #fff;
+    background: #272727;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #fff;
+    color: #272727;
+}
+
+.meme-block {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 75%;
+    position: relative;
+}
+
+.meme {
+    max-height: calc(100vh - 200px);
+    max-width: 60%;
+}
+
+.text_top,
+.text_bottom {
+    position: absolute;
+    text-align: center;
+    font-weight: bold;
+    font-size: 28px;
+    text-transform: uppercase;
+    z-index: 10;
+    width: 100%;
+    text-shadow:
+        2px 2px 0 #000,
+        -2px -2px 0 #000,
+        2px -2px 0 #000,
+        -2px 2px 0 #000;
+}
